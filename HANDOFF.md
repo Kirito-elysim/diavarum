@@ -1,6 +1,6 @@
 # Reprise du projet Diaverum
 
-Dernière mise à jour : 23 novembre 2026 · entrée J-135 dans [JOURNAL_PROJET.md](JOURNAL_PROJET.md).
+Dernière mise à jour : 30 novembre 2026 · entrée J-137 dans [JOURNAL_PROJET.md](JOURNAL_PROJET.md).
 
 ## Point de départ
 
@@ -508,3 +508,7 @@ Auto-review a refusé le push pour egress vers dépôt non vérifié. Vérificat
 Accord utilisateur explicite sur le dépôt public reçu. Poussée `e914b34..38bd904`, déploiement Coolify unique `khpyf8lei7xt22cji9prozcu` terminé le 23 novembre 2026 à 15 h 47 (Europe/Paris). Site : https://diaverum.elysium-solution.com. S1–S16 importés et exports concordants (262 pages). Migrations à jour, PHP/Nginx/DB sains et worker actif. Santé API, 314 médias par empreinte et connexion Chrome vérifiés. Aucune fixture ni séance patient créée.
 
 Retour arrière : `/var/backups/diaverum/20261123-pre-38bd904` contient dump PostgreSQL vérifié, médias/JWT, exports des contenus avant import et identifiants des images ; tags Docker rollback-20261123 conservés. Notes de cette opération non commitées pour éviter un second déploiement pour documentation seule. Reprendre sur retour utilisateur ; recette physique et authentifiée par rôle restent à faire.
+
+## Correctif plein écran déployé, sources de conception restées locales — J-137
+
+Poussée `38bd904..826d16d` (correctif plein écran de la prévisualisation + rattrapage journal/handoff), aucune migration ni changement backend. `/api/health` ok juste après la poussée ; build Coolify et bascule effective du bundle front non reconfirmés après coup. Un commit local (`3de06de`, 320 Mo de sources de conception — storyboards, fichiers Illustrator/After Effects, illustrations, outputs) a été volontairement exclu de la poussée sur demande explicite de l'utilisateur, car il contredisait l'exclusion documentée en J-135 et exposerait des sources propriétaires sur le dépôt public. Il reste en avance locale sur `origin/main`, à statuer. Prochaine action : revérifier la santé du site et le bouton « Prévisualiser » en production, puis décider du sort du commit des sources de conception.
