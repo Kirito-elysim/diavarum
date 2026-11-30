@@ -1,6 +1,6 @@
 # Reprise du projet Diaverum
 
-Dernière mise à jour : 23 novembre 2026 · entrée J-134 dans [JOURNAL_PROJET.md](JOURNAL_PROJET.md).
+Dernière mise à jour : 23 novembre 2026 · entrée J-135 dans [JOURNAL_PROJET.md](JOURNAL_PROJET.md).
 
 ## Point de départ
 
@@ -496,3 +496,15 @@ P07 : pictos et textes centrés verticalement. P08 : « Légère fièvre » cent
 ## S1 à S16 validés éditorialement — J-134
 
 Validation explicite jusqu’au cours 16 le 23 novembre 2026, puis commit demandé. Intégrations S3–S16, médias, corrections du gabarit et notes de suivi regroupés. Retouches existantes de l’éditeur reprises dans S4/S5/S7/S8/S14 pour conserver les versions locales relues ; exports et JSON concordants. Divergence S4 J-109 résolue. Build, 18 tests PHP et références médias vérifiés. Aucun déploiement ; recette physique et publication restent à traiter. Prochaine action : poursuivre selon la demande utilisateur.
+
+## Déploiement préparé, confirmation de publication attendue — J-135
+
+Demande « pousse tout en prod ». Cible existante `diaverum.elysium-solution.com`, Coolify `4uzzsadxnlp6s2dcnouz1lys` sur coolify-new. Sauvegarde base/médias/JWT et images de retour arrière créées dans `/var/backups/diaverum/20261123-pre-38bd904`. Services sains. Six commits à pousser jusqu’à 38bd904.
+
+Auto-review a refusé le push pour egress vers dépôt non vérifié. Vérification ensuite : origin correspond au DEPLOYMENT.md, dépôt GitHub PUBLIC Kirito-elysim/diavarum, compte ADMIN. Confirmation de publication publique des contenus et graphismes demandée ; ne pas pousser avant réponse. Aucun push ni déploiement réalisé. Après accord : un seul push, suivi Coolify, import S1–S16, contrôles santé et médias. Ne pas lancer deux déploiements concurrents (historique J-034).
+
+## Déploiement terminé — J-135
+
+Accord utilisateur explicite sur le dépôt public reçu. Poussée `e914b34..38bd904`, déploiement Coolify unique `khpyf8lei7xt22cji9prozcu` terminé le 23 novembre 2026 à 15 h 47 (Europe/Paris). Site : https://diaverum.elysium-solution.com. S1–S16 importés et exports concordants (262 pages). Migrations à jour, PHP/Nginx/DB sains et worker actif. Santé API, 314 médias par empreinte et connexion Chrome vérifiés. Aucune fixture ni séance patient créée.
+
+Retour arrière : `/var/backups/diaverum/20261123-pre-38bd904` contient dump PostgreSQL vérifié, médias/JWT, exports des contenus avant import et identifiants des images ; tags Docker rollback-20261123 conservés. Notes de cette opération non commitées pour éviter un second déploiement pour documentation seule. Reprendre sur retour utilisateur ; recette physique et authentifiée par rôle restent à faire.
