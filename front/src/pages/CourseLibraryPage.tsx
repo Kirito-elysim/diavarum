@@ -10,6 +10,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { requestFullscreen } from '../lib/fullscreen';
 import { Badge } from '../components/ui/badge';
 import { Input } from '../components/ui/input';
 import { Button } from '../components/ui/button';
@@ -43,6 +44,7 @@ export default function CourseLibraryPage() {
   };
 
   const handlePreview = (moduleId: string) => {
+    requestFullscreen();
     navigate(`/sessions/run?moduleId=${moduleId}&preview=1`);
   };
 

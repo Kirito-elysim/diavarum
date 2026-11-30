@@ -8,6 +8,7 @@ import { useSearchParams, useNavigate, useBlocker, useLocation } from 'react-rou
 import { useInterruptSession, useModule, usePatient, useProgram, useStartSession, useValidateSession, verifySecurityCode } from '../api/hooks';
 import { useAuth } from '../contexts/AuthContext';
 import { learnerSessionUrl, lockLearnerSession, unlockLearnerSession } from '../lib/learnerSession';
+import { requestFullscreen, exitFullscreen } from '../lib/fullscreen';
 import { exerciseResults } from '../lib/scoring';
 import { ApiError } from '../lib/api';
 import { QuizComponent } from '../components/QuizComponent';
@@ -34,22 +35,6 @@ import type {
 import { cn } from '../lib/utils';
 import { infoCardCategory, markerWidth, pageCenters, pageFills, pageStretches } from '../lib/courseVisuals';
 import { HotspotMarker, SheetMarker } from '../components/HotspotMarker';
-
-/* ─── Fullscreen helpers ──────────────────────────────────────────────────── */
-/** API plein écran préfixée des anciens WebKit (tablettes Android et iPad plus anciennes) */
-type WebkitFullscreen = { webkitRequestFullscreen?: () => void; webkitExitFullscreen?: () => void; webkitFullscreenElement?: Element | null };
-
-function requestFullscreen() {
-  const el = document.documentElement as HTMLElement & WebkitFullscreen;
-  if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
-  else el.webkitRequestFullscreen?.();
-}
-
-function exitFullscreen() {
-  const doc = document as Document & WebkitFullscreen;
-  if (doc.fullscreenElement) doc.exitFullscreen().catch(() => {});
-  else if (doc.webkitFullscreenElement) doc.webkitExitFullscreen?.();
-}
 
 /** Données minimales dont le lecteur a besoin */
 interface PlayerModule {
@@ -1213,6 +1198,8 @@ function SessionRunner({
   useLayoutEffect(() => {
     if (!isPreview && user) lockLearnerSession(user.id, location.pathname + location.search);
   }, [isPreview, user, location.pathname, location.search]);
+  // Filet de sécurité : quitte le plein écran si l'aperçu se ferme autrement qu'en cliquant un bouton de sortie
+  useEffect(() => { if (isPreview) return () => exitFullscreen(); }, [isPreview]);
   const skipPre = searchParams.get('skipPre') === '1';
   const [phase,        setPhase]        = useState<Phase>((skipPre || isPreview) ? 'active' : 'pre');
   const [pageIndex,    setPageIndex]    = useState(0);
@@ -1352,7 +1339,7 @@ function SessionRunner({
             <p className="text-[#004138]/70 course-label">Vous avez parcouru toutes les pages du cours « {module.title} »</p>
           </div>
           <button
-            onClick={() => navigate(-1)}
+            onClick={() => { exitFullscreen(); navigate(-1); }}
             className="h-14 px-6 rounded-full bg-[#E86825] hover:bg-[#CC5518] text-white font-semibold flex items-center gap-2 transition-all active:scale-[0.98] shadow-lg shadow-orange-900/10"
           >
             <BookOpen className="w-5 h-5" />
@@ -1453,7 +1440,7 @@ function SessionRunner({
       <CourseHeader page={currentPage} pageNumber={pageIndex + 1} totalPages={totalPages} actions={<>
             {isPreview ? (
               <button
-                onClick={() => navigate(-1)}
+                onClick={() => { exitFullscreen(); navigate(-1); }}
                 className="flex items-center gap-2 h-11 px-4 rounded-full bg-white/10 text-white/60 hover:bg-white/15 transition-all touch-manipulation"
               >
                 <span className="course-label font-medium">Fermer l’aperçu</span>
