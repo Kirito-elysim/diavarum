@@ -1,6 +1,6 @@
 # Reprise du projet Diaverum
 
-Dernière mise à jour : 1er décembre 2026 · entrée J-138 dans [JOURNAL_PROJET.md](JOURNAL_PROJET.md).
+Dernière mise à jour : 1er décembre 2026 · entrée J-139 dans [JOURNAL_PROJET.md](JOURNAL_PROJET.md).
 
 ## Point de départ
 
@@ -519,4 +519,8 @@ Triage présenté avant modification, puis feu vert explicite du client pour tou
 
 Deux points du retour client restent non résolus et ne sont **pas** des bugs de code identifiés : le message « Forbidden » n'a pas pu être reproduit (l'API renvoie correctement `"Mot de passe incorrect."` en local, testé en conditions réelles) — nécessite un cas de reproduction précis du client ; le code national « ne peut pas être affiché » est une action d'exploitation Coolify (variable `NATIONAL_CODE_KEY` à définir puis code à redéfinir), pas un correctif de code. Détails et code exact dans J-138.
 
-Vérifications : `tsc`/`eslint` propres, `php -l` propre, suite API complète 228 tests / 1590 assertions OK (aucune régression), contrôle visuel des écrans modifiés dans le navigateur avec une connexion admin réelle. Pas de push effectué à ce stade ; statuer avec l'utilisateur sur la mise en production.
+Vérifications : `tsc`/`eslint` propres, `php -l` propre, suite API complète 228 tests / 1590 assertions OK (aucune régression), contrôle visuel des écrans modifiés dans le navigateur avec une connexion admin réelle.
+
+## Déployé, sources de conception définitivement retirées de main — J-139
+
+Poussée demandée explicitement. Comme `main` local portait encore le commit des 320 Mo de sources de conception (exclu en J-137) sous J-137/J-138, un rebase (`git rebase --onto 826d16d 3de06de main`) a réappliqué ces deux commits directement sur `826d16d`, sans ce commit. Poussé : `826d16d..f640e0c`. Santé (`/api/health`) et `/login` publics répondent 200 juste après. Le commit des sources de conception reste disponible uniquement via la branche locale `backup/main-avant-retrait-sources-20261201`, totalement hors de `main` et donc hors de toute poussée tant que cette branche n'est pas elle-même poussée. Prochaine action : revérifier les écrans retouchés en production après le build Coolify ; décider du sort à terme de cette branche de sauvegarde locale.
