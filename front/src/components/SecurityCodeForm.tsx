@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
@@ -17,6 +17,7 @@ export function SecurityCodeForm({
   onSubmit: (input: { password: string; code: string }) => Promise<void>;
 }) {
   const [password, setPassword] = useState('');
+  const [passwordVisible, setPasswordVisible] = useState(false);
   const [code, setCode] = useState('');
   const [confirm, setConfirm] = useState('');
   const [error, setError] = useState('');
@@ -45,6 +46,17 @@ export function SecurityCodeForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="space-y-1.5">
+        <Label htmlFor="sc-password">Mot de passe du compte</Label>
+        <div className="relative">
+          <Input id="sc-password" type={passwordVisible ? 'text' : 'password'} autoComplete="current-password"
+            value={password} onChange={(e) => setPassword(e.target.value)} className="h-11 pr-10" required />
+          <Button type="button" variant="ghost" size="sm" className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 p-0 text-gray-500" title={passwordVisible ? 'Masquer' : 'Afficher'} aria-label={passwordVisible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'} onClick={() => setPasswordVisible(!passwordVisible)}>
+            {passwordVisible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+          </Button>
+        </div>
+        <p className="text-xs text-gray-400">Pour confirmer que c'est bien vous.</p>
+      </div>
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1.5">
           <Label htmlFor="sc-code">Nouveau code</Label>
@@ -56,12 +68,6 @@ export function SecurityCodeForm({
           <Input id="sc-confirm" type="password" inputMode="numeric" autoComplete="off"
             value={confirm} onChange={(e) => setConfirm(digitsOnly(e.target.value))} className="h-11 text-lg tracking-[0.4em] placeholder:text-sm placeholder:tracking-normal" required />
         </div>
-      </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="sc-password">Mot de passe du compte</Label>
-        <Input id="sc-password" type="password" autoComplete="current-password"
-          value={password} onChange={(e) => setPassword(e.target.value)} className="h-11" required />
-        <p className="text-xs text-gray-400">Pour confirmer que c'est bien vous.</p>
       </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
       <Button type="submit" disabled={submitting} className="w-full h-11 bg-orange-500 hover:bg-orange-600 text-white">

@@ -36,7 +36,7 @@ type AdminSection = 'users' | 'centers' | 'security' | 'logs';
 const SECTION_HEADERS: Record<AdminSection, { title: string; subtitle: string }> = {
   users: { title: 'Utilisateurs', subtitle: 'Accès et rattachement des membres de votre équipe' },
   centers: { title: 'Centres', subtitle: 'Les centres de dialyse et leurs équipes' },
-  security: { title: 'Code national', subtitle: 'Code garde-fou qui déverrouille les séances de toutes les IDE' },
+  security: { title: 'Code national de sécurité', subtitle: 'Code garde-fou qui déverrouille les séances de toutes les IDE' },
   logs: { title: 'Journal des accès', subtitle: 'Traçabilité des connexions, consultations et modifications (RGPD)' },
 };
 
@@ -991,7 +991,7 @@ function NationalCodePanel() {
 
       <Card className="border-0 shadow-sm ring-1 ring-gray-100">
         <CardHeader>
-          <CardTitle className="text-base">Changer le code national</CardTitle>
+          <CardTitle className="text-base">Changer le code national de sécurité</CardTitle>
           <CardDescription>Les autres administrateurs nationaux en seront prévenus à leur prochaine connexion.</CardDescription>
         </CardHeader>
         <CardContent>

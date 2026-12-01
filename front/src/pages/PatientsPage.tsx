@@ -304,7 +304,7 @@ export function PatientDialog({ open, onOpenChange, onSaved, defaultCenter, pati
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="p-dob">Date de naissance</Label>
-            <Input id="p-dob" type="date" value={form.dateOfBirth} onChange={set('dateOfBirth')} max={new Date().toISOString().slice(0, 10)} />
+            <Input id="p-dob" type="date" value={form.dateOfBirth} onChange={set('dateOfBirth')} min="1900-01-01" max={new Date().toISOString().slice(0, 10)} />
             {fieldError('dateOfBirth')}
           </div>
           {centerList.length > 1 && (

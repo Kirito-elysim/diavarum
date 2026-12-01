@@ -39,9 +39,13 @@ export function passwordEntropy(password: string) {
   return chars * Math.log2(pool) + (bytes.length - chars) * (chars > 1 ? Math.log2(chars) : 0);
 }
 
-/** Même seuil que l'API (PasswordStrength::STRENGTH_MEDIUM) */
+export function hasUppercase(password: string) {
+  return /[A-Z]/.test(password);
+}
+
+/** Même règles que l'API (longueur, PasswordStrength::STRENGTH_MEDIUM, majuscule obligatoire) */
 export function isStrongEnough(password: string) {
-  return password.length >= PASSWORD_MIN_LENGTH && passwordEntropy(password) >= 80;
+  return password.length >= PASSWORD_MIN_LENGTH && passwordEntropy(password) >= 80 && hasUppercase(password);
 }
 
 /** Exemple : « Lavande-Castor-47 » */

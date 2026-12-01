@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
-import { AlertTriangle, ArrowRight, Building2, CalendarDays, CheckCircle2, Info, KeyRound, Loader2, LogOut, Mail, Pencil, ShieldCheck, Tablet } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Building2, CalendarDays, CheckCircle2, Eye, EyeOff, Info, KeyRound, Loader2, LogOut, Mail, Pencil, ShieldCheck, Tablet } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
@@ -103,6 +103,19 @@ export default function AccountPage() {
   );
 }
 
+/** Champ mot de passe avec bascule afficher/masquer */
+function PasswordInput({ id, value, onChange, autoComplete, required, placeholder }: { id: string; value: string; onChange: (e: React.ChangeEvent<HTMLInputElement>) => void; autoComplete: string; required?: boolean; placeholder?: string }) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <div className="relative">
+      <Input id={id} type={visible ? 'text' : 'password'} autoComplete={autoComplete} placeholder={placeholder} value={value} onChange={onChange} required={required} className="pr-10" />
+      <Button type="button" variant="ghost" size="sm" className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 p-0 text-gray-500" title={visible ? 'Masquer' : 'Afficher'} aria-label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'} onClick={() => setVisible(!visible)}>
+        {visible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+      </Button>
+    </div>
+  );
+}
+
 /** Nom, prénom, email et mot de passe ; le mot de passe actuel confirme toujours la demande */
 function EditProfileDialog({ onClose }: { onClose: () => void }) {
   const { user, refreshUser, logout } = useAuth();
@@ -126,7 +139,7 @@ function EditProfileDialog({ onClose }: { onClose: () => void }) {
         return;
       }
       await refreshUser();
-      toast.success('Compte modifié');
+      toast.success('Modification réalisée avec succès');
       onClose();
     } catch (err) {
       setError(err instanceof ApiError ? err : 'Une erreur est survenue.');
@@ -141,6 +154,11 @@ function EditProfileDialog({ onClose }: { onClose: () => void }) {
           <DialogDescription>Un changement d'email ou de mot de passe vous déconnecte : vous vous reconnectez avec les nouveaux identifiants.</DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="acc-current">Mot de passe actuel</Label>
+            <PasswordInput id="acc-current" autoComplete="current-password" value={form.currentPassword} onChange={set('currentPassword')} required />
+            <p className="text-xs text-gray-400">Pour confirmer que c'est bien vous.</p>
+          </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="acc-first">Prénom</Label>
@@ -161,20 +179,15 @@ function EditProfileDialog({ onClose }: { onClose: () => void }) {
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="acc-new">Nouveau mot de passe</Label>
-              <Input id="acc-new" type="password" autoComplete="new-password" placeholder="Laisser vide pour le garder" value={form.newPassword} onChange={set('newPassword')} />
+              <PasswordInput id="acc-new" autoComplete="new-password" placeholder="Laisser vide pour le garder" value={form.newPassword} onChange={set('newPassword')} />
               {fieldError('newPassword')}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="acc-confirm">Confirmation</Label>
-              <Input id="acc-confirm" type="password" autoComplete="new-password" value={form.confirm} onChange={set('confirm')} />
+              <PasswordInput id="acc-confirm" autoComplete="new-password" value={form.confirm} onChange={set('confirm')} />
             </div>
           </div>
-          <p className="text-xs text-gray-400 -mt-2">12 caractères minimum, avec lettres, chiffres et symboles.</p>
-          <div className="space-y-1.5">
-            <Label htmlFor="acc-current">Mot de passe actuel</Label>
-            <Input id="acc-current" type="password" autoComplete="current-password" value={form.currentPassword} onChange={set('currentPassword')} required />
-            <p className="text-xs text-gray-400">Pour confirmer que c'est bien vous.</p>
-          </div>
+          <p className="text-xs text-gray-400 -mt-2">12 caractères minimum, avec majuscule(s), chiffre(s) et symbole(s).</p>
           {error && (typeof error === 'string' || error.violations.length === 0) && <p className="text-sm text-red-600">{typeof error === 'string' ? error : error.message}</p>}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose}>Annuler</Button>

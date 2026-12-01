@@ -110,6 +110,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Archiva
     #[Assert\NotBlank(groups: ['user:create'])]
     #[Assert\Length(min: 12, max: 4096, minMessage: 'Le mot de passe doit contenir au moins {{ limit }} caractères.')]
     #[Assert\PasswordStrength(minScore: Assert\PasswordStrength::STRENGTH_MEDIUM, message: 'Le mot de passe est trop faible.')]
+    #[Assert\Regex(pattern: '/[A-Z]/', message: 'Le mot de passe doit contenir au moins une majuscule.')]
     #[ApiProperty(readable: false)]
     #[Groups(['user:write'])]
     private ?string $plainPassword = null;

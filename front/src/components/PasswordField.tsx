@@ -4,7 +4,7 @@ import { Check, Copy, Eye, EyeOff, Wand2, X } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
-import { generateTemporaryPassword, isStrongEnough, PASSWORD_MIN_LENGTH } from '../lib/password';
+import { generateTemporaryPassword, hasUppercase, isStrongEnough, PASSWORD_MIN_LENGTH } from '../lib/password';
 
 /** Saisie d'un mot de passe provisoire : génération facile à recopier, affichage, copie et règles de l'API */
 export function PasswordField({ id, label, value, onChange, required, error, initiallyVisible = false }: {
@@ -49,10 +49,14 @@ export function PasswordField({ id, label, value, onChange, required, error, ini
       {value ? (
         <ul className="text-xs space-y-0.5">
           <PasswordRule ok={value.length >= PASSWORD_MIN_LENGTH}>{PASSWORD_MIN_LENGTH} caractères minimum</PasswordRule>
-          <PasswordRule ok={isStrongEnough(value)}>Assez varié (majuscules, chiffres, symboles…)</PasswordRule>
+          <PasswordRule ok={hasUppercase(value)}>Au moins une majuscule</PasswordRule>
+          <PasswordRule ok={isStrongEnough(value)}>Assez varié (chiffres, symboles…)</PasswordRule>
         </ul>
       ) : (
-        <p className="text-xs text-gray-400">{PASSWORD_MIN_LENGTH} caractères minimum, avec majuscules, chiffres ou symboles. « Générer » en propose un facile à recopier.</p>
+        <p className="text-xs text-gray-400">
+          {PASSWORD_MIN_LENGTH} caractères minimum, avec majuscule(s), chiffre(s) et symbole(s).
+          <br />« Générer » en propose un facile à recopier.
+        </p>
       )}
       {error}
     </div>

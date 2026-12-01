@@ -59,6 +59,7 @@ export function CenterPicker({ centers, value, onChange, invalid }: { centers: C
           onFocus={() => setOpen(true)}
           onBlur={() => setOpen(false)}
           onKeyDown={onKeyDown}
+          autoComplete="off"
         />
         {open && (
           <ul id={listId} role="listbox" aria-multiselectable className="absolute z-50 mt-1 w-full max-h-56 overflow-auto rounded-md border bg-white py-1 shadow-lg">

@@ -22,6 +22,7 @@ final class UpdateProfileRequest
         public readonly string $currentPassword = '',
         #[Assert\Length(min: 12, max: 4096, minMessage: 'Le mot de passe doit contenir au moins {{ limit }} caractères.')]
         #[Assert\PasswordStrength(minScore: Assert\PasswordStrength::STRENGTH_MEDIUM, message: 'Le mot de passe est trop faible.')]
+        #[Assert\Regex(pattern: '/[A-Z]/', message: 'Le mot de passe doit contenir au moins une majuscule.')]
         public readonly ?string $newPassword = null,
     ) {
     }

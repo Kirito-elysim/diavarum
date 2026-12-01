@@ -1,6 +1,6 @@
 # Reprise du projet Diaverum
 
-Dernière mise à jour : 30 novembre 2026 · entrée J-137 dans [JOURNAL_PROJET.md](JOURNAL_PROJET.md).
+Dernière mise à jour : 1er décembre 2026 · entrée J-138 dans [JOURNAL_PROJET.md](JOURNAL_PROJET.md).
 
 ## Point de départ
 
@@ -512,3 +512,11 @@ Retour arrière : `/var/backups/diaverum/20261123-pre-38bd904` contient dump Pos
 ## Correctif plein écran déployé, sources de conception restées locales — J-137
 
 Poussée `38bd904..826d16d` (correctif plein écran de la prévisualisation + rattrapage journal/handoff), aucune migration ni changement backend. `/api/health` ok juste après la poussée ; build Coolify et bascule effective du bundle front non reconfirmés après coup. Un commit local (`3de06de`, 320 Mo de sources de conception — storyboards, fichiers Illustrator/After Effects, illustrations, outputs) a été volontairement exclu de la poussée sur demande explicite de l'utilisateur, car il contredisait l'exclusion documentée en J-135 et exposerait des sources propriétaires sur le dépôt public. Il reste en avance locale sur `origin/main`, à statuer. Prochaine action : revérifier la santé du site et le bouton « Prévisualiser » en production, puis décider du sort du commit des sources de conception.
+
+## Retour client Aurélie Geynes traité — J-138
+
+Triage présenté avant modification, puis feu vert explicite du client pour tout implémenter. Réalisé côté front : œil/copier sur le mot de passe de connexion ; mot de passe actuel déplacé en premier avec œil sur « Modifier mon compte » et sur le formulaire de code de sécurité partagé (IDE + national) ; confirmation de compte reformulée « Modification réalisée avec succès » (cas sans déconnexion uniquement) ; aide du mot de passe provisoire reformulée sur deux lignes avec règle « majuscule » explicite ; titres « Code national de sécurité » renommés ; `autoComplete="off"` sur le centre de rattachement (aucune géolocalisation trouvée dans le code) ; `min="1900-01-01"` sur la date de naissance patient. Côté API : majuscule obligatoire ajoutée en plus du score d'entropie existant (`User`, `UpdateProfileRequest`), reproduite côté front.
+
+Deux points du retour client restent non résolus et ne sont **pas** des bugs de code identifiés : le message « Forbidden » n'a pas pu être reproduit (l'API renvoie correctement `"Mot de passe incorrect."` en local, testé en conditions réelles) — nécessite un cas de reproduction précis du client ; le code national « ne peut pas être affiché » est une action d'exploitation Coolify (variable `NATIONAL_CODE_KEY` à définir puis code à redéfinir), pas un correctif de code. Détails et code exact dans J-138.
+
+Vérifications : `tsc`/`eslint` propres, `php -l` propre, suite API complète 228 tests / 1590 assertions OK (aucune régression), contrôle visuel des écrans modifiés dans le navigateur avec une connexion admin réelle. Pas de push effectué à ce stade ; statuer avec l'utilisateur sur la mise en production.

@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 import { useAuth } from '../contexts/AuthContext';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Alert, AlertDescription } from '../components/ui/alert';
-import { Loader2, AlertCircle } from 'lucide-react';
+import { Loader2, AlertCircle, Copy, Eye, EyeOff } from 'lucide-react';
 import { ApiError } from '../lib/api';
 
 /**
@@ -25,8 +26,18 @@ const DEMO_PASSWORD = 'Diaverum2026!';
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordVisible, setPasswordVisible] = useState(false);
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const copyPassword = async () => {
+    try {
+      await navigator.clipboard.writeText(password);
+      toast.success('Mot de passe copié');
+    } catch {
+      toast.error('Copie impossible : sélectionnez le mot de passe pour le recopier.');
+    }
+  };
   const { login, user, isLoading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -96,16 +107,26 @@ export default function LoginPage() {
                     Mot de passe
                   </Label>
                 </div>
-                <Input
-                  id="password"
-                  type="password"
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  autoComplete="current-password"
-                  className="h-12 text-base border-gray-200 focus:border-orange-500 focus:ring-orange-500"
-                />
+                <div className="relative">
+                  <Input
+                    id="password"
+                    type={passwordVisible ? 'text' : 'password'}
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    autoComplete="current-password"
+                    className="h-12 pr-20 text-base border-gray-200 focus:border-orange-500 focus:ring-orange-500"
+                  />
+                  <div className="absolute right-1 top-1/2 -translate-y-1/2 flex">
+                    <Button type="button" variant="ghost" size="sm" className="h-9 w-9 p-0 text-gray-500" title={passwordVisible ? 'Masquer' : 'Afficher'} aria-label={passwordVisible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'} onClick={() => setPasswordVisible(!passwordVisible)}>
+                      {passwordVisible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </Button>
+                    <Button type="button" variant="ghost" size="sm" className="h-9 w-9 p-0 text-gray-500" title="Copier" aria-label="Copier le mot de passe" disabled={!password} onClick={copyPassword}>
+                      <Copy className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
               </div>
 
               <Button
