@@ -1,6 +1,6 @@
 # Reprise du projet Diaverum
 
-Dernière mise à jour : 2 décembre 2026 · entrée J-146 dans [JOURNAL_PROJET.md](JOURNAL_PROJET.md).
+Dernière mise à jour : 2 décembre 2026 · entrée J-147 dans [JOURNAL_PROJET.md](JOURNAL_PROJET.md).
 
 ## Point de départ
 
@@ -535,4 +535,4 @@ Suite à de nouveaux retours sur les écrans déjà livrés : blocage explicite 
 
 ## Masquage des comptes test pour la présentation client, restriction de « Contenus des séances » — J-146 (non déployé)
 
-Pour préparer une présentation client : la liste des utilisateurs (`/admin/users` et l'onglet « Équipe » d'un centre) masque par défaut les comptes internes (`@diaverum.test`) ; 4 clics sur le logo (barre latérale ou en-tête mobile) les affichent/masquent à nouveau, avec un toast de confirmation. L'onglet « Contenus des séances » (`/modules`) n'est plus visible que pour ces comptes internes (`isAdmin && isInternalTestAccount` dans `AuthContext`/`Sidebar`/`RouteGuards`) ; un administrateur national « client » n'y a plus accès ni dans l'interface (onglet caché, route redirigée) ni côté API (`ContentIntegrationController::assertAllowed` exige désormais l'email `@diaverum.test`). Détails, fichiers touchés et vérifications dans J-146. **Non poussé** à ce stade (commit local en attente de confirmation de l'utilisateur).
+Pour préparer une présentation client : la liste des utilisateurs (`/admin/users` et l'onglet « Équipe » d'un centre) masque par défaut les comptes internes (`@diaverum.test`) ; 4 clics sur le logo (barre latérale ou en-tête mobile) les affichent/masquent à nouveau, avec un toast de confirmation. L'onglet « Contenus des séances » (`/modules`) n'est plus visible que pour ces comptes internes (`isAdmin && isInternalTestAccount` dans `AuthContext`/`Sidebar`/`RouteGuards`) ; un administrateur national « client » n'y a plus accès ni dans l'interface (onglet caché, route redirigée) ni côté API (`ContentIntegrationController::assertAllowed` exige désormais l'email `@diaverum.test`). Détails, fichiers touchés et vérifications dans J-146. Poussé (`6d990ad..0fcb9ef`), `/api/health` et `/login` publics répondent 200 juste après (J-147).
