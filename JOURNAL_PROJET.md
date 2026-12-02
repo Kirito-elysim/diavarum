@@ -1071,3 +1071,7 @@ Ajouter les nouvelles entrées à la suite. Utiliser un identifiant stable, une 
 - **Demande explicite** : remplacer « Pour confirmer que c'est bien vous. » par « Obligatoire pour changer le code. ». Seule occurrence restante trouvée (les deux autres avaient déjà été remplacées en J-141/J-142) : `AdminPage.tsx`, formulaire déclenché par le bouton **« Afficher le code »** du national (`NationalCodePanel`, champ `nc-password`) — ce formulaire sert à *consulter* le code, pas à le changer (le formulaire de changement, plus bas sur la même page, a déjà le texte « Obligatoire pour changer toute information sur votre compte. » depuis J-142). Appliqué tel quel, sans reformuler.
 - **Vérifications** : `tsc`/`eslint` propres. Contrôle visuel dans le navigateur intégré (connexion admin réelle) : texte affiché correctement sous le mot de passe du formulaire « Afficher le code ».
 - **Non fait** : pas de push à ce stade ; signalé le décalage changer/consulter à l'utilisateur sans le corriger de ma propre initiative.
+
+## J-145 — 2 décembre 2026 — Déploiement J-144
+
+- **Demande explicite** : « Oui, pousser ». `git push origin main` → `256abdc..6d990ad`. Un seul push. `https://diaverum.elysium-solution.com/api/health` et `/login` répondent 200 juste après.
