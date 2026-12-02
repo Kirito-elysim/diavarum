@@ -255,6 +255,15 @@ export function PatientDialog({ open, onOpenChange, onSaved, defaultCenter, pati
   const center = form.center || (centerList.length === 1 ? centerList[0]['@id'] : '');
   const resetChecks = () => { setBlocking([]); setWarnings([]); setWarned(false); };
   const set = (field: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => { resetChecks(); setForm({ ...form, [field]: e.target.value }); };
+  const setDateOfBirth = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const input = e.target;
+    input.setCustomValidity(
+      input.validity.rangeUnderflow ? 'La date doit être postérieure ou égale au 01/01/1900.'
+      : input.validity.rangeOverflow ? "La date ne peut pas être postérieure à aujourd'hui."
+      : ''
+    );
+    set('dateOfBirth')(e);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -309,7 +318,7 @@ export function PatientDialog({ open, onOpenChange, onSaved, defaultCenter, pati
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="p-dob">Date de naissance</Label>
-            <Input id="p-dob" type="date" value={form.dateOfBirth} onChange={set('dateOfBirth')} min="1900-01-01" max={new Date().toISOString().slice(0, 10)} />
+            <Input id="p-dob" type="date" value={form.dateOfBirth} onChange={setDateOfBirth} min="1900-01-01" max={new Date().toISOString().slice(0, 10)} />
             {fieldError('dateOfBirth')}
           </div>
           {centerList.length > 1 && (
