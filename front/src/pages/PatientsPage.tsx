@@ -259,6 +259,11 @@ export function PatientDialog({ open, onOpenChange, onSaved, defaultCenter, pati
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    const yearPrefix = form.dateOfBirth.slice(0, 2);
+    if (form.dateOfBirth && yearPrefix !== '19' && yearPrefix !== '20') {
+      toast.error('Date de naissance invalide : l\'année doit commencer par 19 ou 20.');
+      return;
+    }
     try {
       const input = { ...form, center, dateOfBirth: form.dateOfBirth || null };
       if (!patient && !warned) {
