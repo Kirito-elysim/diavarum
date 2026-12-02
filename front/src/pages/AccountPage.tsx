@@ -151,13 +151,16 @@ function EditProfileDialog({ onClose }: { onClose: () => void }) {
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Modifier mon compte</DialogTitle>
-          <DialogDescription>Un changement d'email ou de mot de passe vous déconnecte : vous vous reconnectez avec les nouveaux identifiants.</DialogDescription>
+          <DialogDescription>
+            Vous devez renseigner votre mot de passe actuel pour être autorisé à modifier vos nom, prénom, mot de passe, ou email de connexion.
+            <br />Un changement d'email ou de mot de passe vous déconnecte : vous vous reconnectez avec les nouveaux identifiants.
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-4">
           <div className="space-y-1.5">
             <Label htmlFor="acc-current">Mot de passe actuel</Label>
             <PasswordInput id="acc-current" autoComplete="current-password" value={form.currentPassword} onChange={set('currentPassword')} required />
-            <p className="text-xs text-gray-400">Pour confirmer que c'est bien vous.</p>
+            <p className="text-xs text-gray-400">Obligatoire pour changer toute information sur votre compte.</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
@@ -179,7 +182,8 @@ function EditProfileDialog({ onClose }: { onClose: () => void }) {
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="acc-new">Nouveau mot de passe</Label>
-              <PasswordInput id="acc-new" autoComplete="new-password" placeholder="Laisser vide pour le garder" value={form.newPassword} onChange={set('newPassword')} />
+              <PasswordInput id="acc-new" autoComplete="new-password" value={form.newPassword} onChange={set('newPassword')} />
+              <p className="text-xs text-gray-400">Laisser vide pour conserver le mot de passe actuel.</p>
               {fieldError('newPassword')}
             </div>
             <div className="space-y-1.5">

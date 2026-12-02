@@ -1040,3 +1040,13 @@ Ajouter les nouvelles entrées à la suite. Utiliser un identifiant stable, une 
 
 - **Complément demandé** : le texte natif du navigateur (« La date ou l'heure doit être égale ou postérieure... ») restait affiché par Chrome en plus du toast, et l'utilisateur a demandé de retirer « ou l'heure » de ce texte. Comme ce message est un libellé interne du navigateur (non personnalisable par un attribut HTML), ajout de `input.setCustomValidity(...)` sur le `onChange` du champ (`setDateOfBirth`, `PatientsPage.tsx`) : message dédié selon `validity.rangeUnderflow` (« La date doit être postérieure ou égale au 01/01/1900. ») ou `rangeOverflow` (« La date ne peut pas être postérieure à aujourd'hui. »), vidé dès que la date redevient valide pour ne pas bloquer une soumission valide ensuite.
 - **Vérifications** : `tsc`/`eslint` propres. Testé dans le navigateur intégré via `validationMessage`/`checkValidity()` : message personnalisé correct pour une année trop ancienne et pour une date future, validité revenue à `true` avec message vide sur une date correcte.
+
+## J-141 — 2 décembre 2026 — Clarification des textes de « Modifier mon compte »
+
+- **Retour utilisateur** : incompréhension du placeholder « Laisser vide pour le garder » sur le nouveau mot de passe, et du texte de la pop-up sur la déconnexion (confusion avec l'exigence du mot de passe actuel, qui s'applique en réalité à tout changement, nom/prénom inclus — confirmé en relisant `ProfileController::__invoke`, la vérification du mot de passe actuel est inconditionnelle). Présenté avant modification, deux choix validés par l'utilisateur.
+- **Changements** (`AccountPage.tsx`, `EditProfileDialog`) :
+  - Description de la pop-up : ajout de la phrase « Vous devez renseigner votre mot de passe actuel pour être autorisé à modifier vos nom, prénom, mot de passe, ou email de connexion. » avant le texte existant sur la reconnexion automatique (conservé, information différente et toujours vraie).
+  - Texte sous « Mot de passe actuel » : « Pour confirmer que c'est bien vous. » → « Obligatoire pour changer toute information sur votre compte. »
+  - Champ « Nouveau mot de passe » : placeholder « Laisser vide pour le garder » supprimé (disparaissait au clic, facile à manquer), remplacé par un texte permanent sous le champ : « Laisser vide pour conserver le mot de passe actuel. »
+- **Vérifications** : `tsc`/`eslint` propres. Contrôle visuel dans le navigateur intégré (connexion admin réelle) : pop-up affichée correctement, pas de chevauchement malgré la légère différence de hauteur entre les deux colonnes du grid nouveau mot de passe / confirmation.
+- **Non fait** : pas de push à ce stade (commit local prévu juste après).
