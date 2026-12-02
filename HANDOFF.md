@@ -1,6 +1,6 @@
 # Reprise du projet Diaverum
 
-Dernière mise à jour : 1er décembre 2026 · entrée J-139 dans [JOURNAL_PROJET.md](JOURNAL_PROJET.md).
+Dernière mise à jour : 2 décembre 2026 · entrée J-143 dans [JOURNAL_PROJET.md](JOURNAL_PROJET.md).
 
 ## Point de départ
 
@@ -524,3 +524,7 @@ Vérifications : `tsc`/`eslint` propres, `php -l` propre, suite API complète 22
 ## Déployé, sources de conception définitivement retirées de main — J-139
 
 Poussée demandée explicitement. Comme `main` local portait encore le commit des 320 Mo de sources de conception (exclu en J-137) sous J-137/J-138, un rebase (`git rebase --onto 826d16d 3de06de main`) a réappliqué ces deux commits directement sur `826d16d`, sans ce commit. Poussé : `826d16d..f640e0c`. Santé (`/api/health`) et `/login` publics répondent 200 juste après. Le commit des sources de conception reste disponible uniquement via la branche locale `backup/main-avant-retrait-sources-20261201`, totalement hors de `main` et donc hors de toute poussée tant que cette branche n'est pas elle-même poussée. Prochaine action : revérifier les écrans retouchés en production après le build Coolify ; décider du sort à terme de cette branche de sauvegarde locale.
+
+## Compléments retour client déployés — J-140 à J-143
+
+Suite à de nouveaux retours sur les écrans déjà livrés : blocage explicite (toast + message navigateur personnalisé via `setCustomValidity`) de la date de naissance hors 1900–2099, textes de la pop-up « Modifier mon compte » clarifiés (mot de passe actuel obligatoire pour tout changement, placeholder remplacé par un texte permanent), titre et texte de l'encart « Code national de sécurité » harmonisés avec le reste de l'app. Poussé (`f640e0c..256abdc`), `/api/health` et `/login` publics répondent 200 juste après. Détails et vérifications dans J-140 à J-143. Prochaine action : revérifier ces écrans en production après le build Coolify ; le sort de la branche de sauvegarde `backup/main-avant-retrait-sources-20261201` reste à statuer.

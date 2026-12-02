@@ -1059,3 +1059,9 @@ Ajouter les nouvelles entrées à la suite. Utiliser un identifiant stable, une 
   - `SecurityCodeForm.tsx` (composant partagé IDE + national) : « Pour confirmer que c'est bien vous. » → « Obligatoire pour changer toute information sur votre compte. », identique au texte de J-141 — s'applique aux deux écrans (code personnel IDE et code national admin) qui partagent ce composant.
 - **Vérifications** : `tsc`/`eslint` propres. Contrôle visuel dans le navigateur intégré (connexion admin réelle) sur `/admin/security` : titres cohérents, texte justifié visible, nouveau texte affiché correctement. Le rendu sur l'écran code personnel IDE n'a pas été revérifié séparément (composant strictement identique, un seul point de texte dans le code).
 - **Non fait** : pas de push à ce stade.
+
+## J-143 — 2 décembre 2026 — Déploiement J-139 à J-142
+
+- **Demande explicite** : « Oui, pousser ». `git push origin main` → `f640e0c..256abdc` (J-140 blocage date de naissance + message personnalisé, J-141 textes « Modifier mon compte », J-142 titre/texte code national). Un seul push. Diff `origin/main..main` vérifié avant poussée : uniquement les 6 fichiers attendus, aucun fichier de conception (le retrait définitif de J-139 tient toujours).
+- **Vérifications** : `https://diaverum.elysium-solution.com/api/health` et `/login` répondent 200 juste après.
+- **Suite** : revérifier les écrans retouchés (patient, compte, code national) sur le site public après la fin du build Coolify.
