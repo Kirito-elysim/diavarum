@@ -63,6 +63,8 @@ const router = createBrowserRouter(createRoutesFromElements(<>
                   <Route path="/admin/centers" element={<AdminPage section="centers" />} />
                   <Route path="/admin/security" element={<AdminPage section="security" />} />
                   <Route path="/admin/access-logs" element={<AdminPage section="logs" />} />
+                </Route>
+                <Route element={<RequireRole level="content" />}>
                   <Route path="/modules" element={<ContentAdminPage />} />
                   <Route path="/modules/:code/edit" element={<CourseEditorPage />} />
                 </Route>

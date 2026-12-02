@@ -68,15 +68,15 @@ function NavEntry({ to, icon: Icon, label, onNavigate }: NavItem & { onNavigate?
   );
 }
 
-export default function Sidebar({ onNavigate, drawer = false }: { onNavigate?: () => void; drawer?: boolean }) {
-  const { user, isCadre, isAdmin, logout } = useAuth();
+export default function Sidebar({ onNavigate, drawer = false, onLogoClick }: { onNavigate?: () => void; drawer?: boolean; onLogoClick?: () => void }) {
+  const { user, isCadre, isAdmin, isInternalTestAccount, logout } = useAuth();
   const navigate = useNavigate();
 
   const adminItems: NavItem[] = [
     ...(isCadre ? [{ to: '/admin/users', icon: UserCog, label: 'Utilisateurs' }] : []),
     ...(isAdmin ? [
       { to: '/admin/centers', icon: Building2, label: 'Centres' },
-      { to: '/modules', icon: GraduationCap, label: 'Contenus des séances' },
+      ...(isInternalTestAccount ? [{ to: '/modules', icon: GraduationCap, label: 'Contenus des séances' }] : []),
       { to: '/admin/security', icon: ShieldCheck, label: 'Code national' },
       { to: '/admin/access-logs', icon: ScrollText, label: 'Journal des accès' },
     ] : []),
@@ -95,7 +95,7 @@ export default function Sidebar({ onNavigate, drawer = false }: { onNavigate?: (
   return (
     <aside className={cn("flex flex-col bg-white border-r border-gray-100 shadow-sm", drawer ? "h-full w-full" : "fixed inset-y-0 left-0 z-40 hidden xl:flex w-64")}>
       <div className="px-6 py-5 pr-12 border-b border-gray-100">
-        <img src="/brand/diaverum-logo-primary.svg" alt="Diaverum" width="510" height="152" className="h-auto w-44 max-w-full" />
+        <img src="/brand/diaverum-logo-primary.svg" alt="Diaverum" width="510" height="152" className="h-auto w-44 max-w-full" onClick={onLogoClick} />
         <p className="mt-2 text-xs text-orange-500 font-medium">Parcours d'entraînement</p>
       </div>
 

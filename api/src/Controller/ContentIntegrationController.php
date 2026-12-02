@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Dto\ModuleContentRequest;
+use App\Entity\User;
 use App\Training\ModuleContentImporter;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -16,7 +17,7 @@ use Symfony\Component\Routing\Attribute\Route;
 /**
  * API d'intégration des contenus (cahier des charges §4), désignée par le code stable de la séance (S4, O2, PT…).
  *
- * Accès : administrateur national (JWT) ou prestataire de contenus avec l'en-tête X-Content-Token.
+ * Accès : administrateur national interne (@diaverum.test, JWT) ou prestataire de contenus avec l'en-tête X-Content-Token.
  * Ce jeton technique ne donne accès qu'aux contenus, jamais aux données patients.
  */
 final class ContentIntegrationController
@@ -56,12 +57,13 @@ final class ContentIntegrationController
 
     private function assertAllowed(Request $request): void
     {
-        if ($this->security->isGranted('ROLE_ADMIN_NATIONAL')) {
+        $user = $this->security->getUser();
+        if ($user instanceof User && $this->security->isGranted('ROLE_ADMIN_NATIONAL') && str_ends_with($user->getEmail(), '@diaverum.test')) {
             return;
         }
 
         $token = $request->headers->get('X-Content-Token');
-        if (null === $token && null === $this->security->getUser()) {
+        if (null === $token && null === $user) {
             throw new UnauthorizedHttpException('X-Content-Token', 'Authentification requise.');
         }
         if (null === $token || '' === (string) $this->contentToken || !hash_equals((string) $this->contentToken, $token)) {

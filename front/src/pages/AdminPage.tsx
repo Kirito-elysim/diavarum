@@ -26,6 +26,7 @@ import { ROLE_LABELS, type Center, type UserAccount, type UserRole } from '../ap
 import { ApiError, downloadFile } from '../lib/api';
 import { formatDate } from '../lib/format';
 import { generateTemporaryPassword } from '../lib/password';
+import { isInternalTestEmail } from '../lib/testAccounts';
 import { PasswordField } from '../components/PasswordField';
 import { SecurityCodeForm } from '../components/SecurityCodeForm';
 import { CenterDialog } from '../components/CenterDialog';
@@ -107,7 +108,7 @@ export function UsersPanel({ centerId, centerIri, creating: creatingProp, onCrea
   creating?: boolean;
   onCreatingChange?: (open: boolean) => void;
 } = {}) {
-  const { user: me, isAdmin } = useAuth();
+  const { user: me, isAdmin, testAccountsRevealed } = useAuth();
   const [status, setStatus] = useState<ArchiveStatus>('active');
   const { data, isLoading, isError } = useUsers(true, status);
   const { data: centers } = useCenters();
@@ -135,7 +136,8 @@ export function UsersPanel({ centerId, centerIri, creating: creatingProp, onCrea
 
   const query = search.trim().toLocaleLowerCase();
   const accounts = (data?.member ?? []).filter((a) =>
-    `${a.firstName} ${a.lastName} ${a.email}`.toLocaleLowerCase().includes(query)
+    (testAccountsRevealed || !isInternalTestEmail(a.email))
+    && `${a.firstName} ${a.lastName} ${a.email}`.toLocaleLowerCase().includes(query)
     && (role === 'all' || a.role === role)
     && (center === 'all' || a.centers.some((c) => c.id === center)));
   const currentPage = Math.min(page, Math.max(1, Math.ceil(accounts.length / PAGE_SIZE)));

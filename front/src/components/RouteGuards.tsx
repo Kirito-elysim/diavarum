@@ -29,10 +29,10 @@ export function RequireAuth() {
   return <Outlet />;
 }
 
-/** Routes réservées aux cadres (et administrateurs nationaux) ou aux seuls administrateurs */
-export function RequireRole({ level }: { level: 'cadre' | 'admin' }) {
-  const { isCadre, isAdmin } = useAuth();
-  const allowed = level === 'admin' ? isAdmin : isCadre;
+/** Routes réservées aux cadres (et administrateurs nationaux), aux seuls administrateurs, ou à la gestion des contenus (comptes internes) */
+export function RequireRole({ level }: { level: 'cadre' | 'admin' | 'content' }) {
+  const { isCadre, isAdmin, isInternalTestAccount } = useAuth();
+  const allowed = level === 'content' ? isAdmin && isInternalTestAccount : level === 'admin' ? isAdmin : isCadre;
 
   return allowed ? <Outlet /> : <Navigate to="/dashboard" replace />;
 }

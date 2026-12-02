@@ -63,7 +63,14 @@ final class ContentIntegrationTest extends ApiTestCaseBase
         $this->requestAs($ide, 'PUT', '/api/content/modules/S2', $this->payload());
         self::assertResponseStatusCodeSame(403);
 
+        // Un administrateur national du client n'a pas accès à l'intégration des contenus, réservée aux comptes internes
+        $clientAdmin = $this->createUser(UserRole::AdminNational);
+        $this->requestAs($clientAdmin, 'PUT', '/api/content/modules/S2', $this->payload());
+        self::assertResponseStatusCodeSame(403);
+
         $admin = $this->createUser(UserRole::AdminNational);
+        $admin->setEmail('admin.interne@diaverum.test');
+        $this->em()->flush();
         $this->requestAs($admin, 'PUT', '/api/content/modules/S2', $this->payload());
         self::assertResponseIsSuccessful();
     }

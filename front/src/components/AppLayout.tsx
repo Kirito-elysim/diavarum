@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { Menu, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useSetSecurityCode } from '../api/hooks';
+import { useQuadClick } from '../lib/useQuadClick';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from './ui/sheet';
 import Sidebar from './Sidebar';
 import { SecurityCodeForm } from './SecurityCodeForm';
@@ -13,8 +14,14 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 
 export default function AppLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { user, refreshUser } = useAuth();
+  const { user, refreshUser, setTestAccountsRevealed } = useAuth();
   const setSecurityCode = useSetSecurityCode();
+
+  // Geste caché pour une présentation : 4 clics sur le logo affichent ou masquent les comptes test (@diaverum.test)
+  const toggleTestAccounts = useQuadClick(() => setTestAccountsRevealed((prev) => {
+    toast.success(prev ? 'Comptes test masqués' : 'Comptes test affichés');
+    return !prev;
+  }));
 
   // Première connexion : l'IDE doit définir son code personnel (demandé pour quitter une séance).
   // Les administrateurs nationaux utilisent le code national.
@@ -23,7 +30,7 @@ export default function AppLayout() {
 
   return (
     <div className="flex min-h-screen bg-gray-50/50">
-      <Sidebar />
+      <Sidebar onLogoClick={toggleTestAccounts} />
       <div className="flex-1 min-w-0 xl:ml-64 flex flex-col min-h-dvh">
         <header className="sticky top-0 z-30 flex items-center gap-3 border-b bg-white px-4 py-2 xl:hidden">
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
@@ -32,10 +39,10 @@ export default function AppLayout() {
             </SheetTrigger>
             <SheetContent side="left" className="w-80 max-w-[90vw] p-0" aria-describedby={undefined}>
               <SheetTitle className="sr-only">Navigation Diaverum</SheetTitle>
-              <Sidebar drawer onNavigate={() => setMenuOpen(false)} />
+              <Sidebar drawer onNavigate={() => setMenuOpen(false)} onLogoClick={toggleTestAccounts} />
             </SheetContent>
           </Sheet>
-          <img src="/brand/diaverum-logo-primary.svg" alt="Diaverum" width="510" height="152" className="h-auto w-32" />
+          <img src="/brand/diaverum-logo-primary.svg" alt="Diaverum" width="510" height="152" className="h-auto w-32" onClick={toggleTestAccounts} />
         </header>
         <main className="flex-1 min-w-0 p-4 md:p-6">
           <Outlet />

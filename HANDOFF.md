@@ -1,6 +1,6 @@
 # Reprise du projet Diaverum
 
-Dernière mise à jour : 2 décembre 2026 · entrée J-145 dans [JOURNAL_PROJET.md](JOURNAL_PROJET.md).
+Dernière mise à jour : 2 décembre 2026 · entrée J-146 dans [JOURNAL_PROJET.md](JOURNAL_PROJET.md).
 
 ## Point de départ
 
@@ -528,3 +528,11 @@ Poussée demandée explicitement. Comme `main` local portait encore le commit de
 ## Compléments retour client déployés — J-140 à J-143
 
 Suite à de nouveaux retours sur les écrans déjà livrés : blocage explicite (toast + message navigateur personnalisé via `setCustomValidity`) de la date de naissance hors 1900–2099, textes de la pop-up « Modifier mon compte » clarifiés (mot de passe actuel obligatoire pour tout changement, placeholder remplacé par un texte permanent), titre et texte de l'encart « Code national de sécurité » harmonisés avec le reste de l'app. Poussé (`f640e0c..256abdc`), `/api/health` et `/login` publics répondent 200 juste après. Détails et vérifications dans J-140 à J-143. Prochaine action : revérifier ces écrans en production après le build Coolify ; le sort de la branche de sauvegarde `backup/main-avant-retrait-sources-20261201` reste à statuer.
+
+## Texte du formulaire « Afficher le code » déployé — J-144/J-145
+
+« Pour confirmer que c'est bien vous. » → « Obligatoire pour changer le code. » sur le formulaire de consultation du code national (`nc-password`). Poussé (`256abdc..6d990ad`), `/api/health` et `/login` publics répondent 200 juste après. Décalage changer/consulter signalé à l'utilisateur sans correction unilatérale (J-144).
+
+## Masquage des comptes test pour la présentation client, restriction de « Contenus des séances » — J-146 (non déployé)
+
+Pour préparer une présentation client : la liste des utilisateurs (`/admin/users` et l'onglet « Équipe » d'un centre) masque par défaut les comptes internes (`@diaverum.test`) ; 4 clics sur le logo (barre latérale ou en-tête mobile) les affichent/masquent à nouveau, avec un toast de confirmation. L'onglet « Contenus des séances » (`/modules`) n'est plus visible que pour ces comptes internes (`isAdmin && isInternalTestAccount` dans `AuthContext`/`Sidebar`/`RouteGuards`) ; un administrateur national « client » n'y a plus accès ni dans l'interface (onglet caché, route redirigée) ni côté API (`ContentIntegrationController::assertAllowed` exige désormais l'email `@diaverum.test`). Détails, fichiers touchés et vérifications dans J-146. **Non poussé** à ce stade (commit local en attente de confirmation de l'utilisateur).
