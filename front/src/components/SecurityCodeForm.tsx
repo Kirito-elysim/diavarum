@@ -55,7 +55,7 @@ export function SecurityCodeForm({
             {passwordVisible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </Button>
         </div>
-        <p className="text-xs text-gray-400">Pour confirmer que c'est bien vous.</p>
+        <p className="text-xs text-gray-400">Obligatoire pour changer toute information sur votre compte.</p>
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1.5">

@@ -937,10 +937,10 @@ function NationalCodePanel() {
     <div className="space-y-6 max-w-lg">
       <Card className="border-0 shadow-sm ring-1 ring-gray-100">
         <CardHeader>
-          <CardTitle className="text-base flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-gray-400" />Code de sécurité national</CardTitle>
-          <CardDescription>
-            Accepté en plus du code personnel de chaque IDE pour quitter une séance en cours (oubli de code, remplacement).
-            Tous les administrateurs nationaux peuvent l'afficher ; chaque affichage est tracé.
+          <CardTitle className="text-base flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-gray-400" />Code national de sécurité</CardTitle>
+          <CardDescription className="text-justify">
+            Accepté, en plus du code personnel de chaque IDE, pour quitter une séance en cours (oubli de code, remplacement, etc.).
+            Tous les administrateurs nationaux peuvent le consulter ; chaque consultation est tracée dans le journal des accès.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

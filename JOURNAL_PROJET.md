@@ -1050,3 +1050,12 @@ Ajouter les nouvelles entrées à la suite. Utiliser un identifiant stable, une 
   - Champ « Nouveau mot de passe » : placeholder « Laisser vide pour le garder » supprimé (disparaissait au clic, facile à manquer), remplacé par un texte permanent sous le champ : « Laisser vide pour conserver le mot de passe actuel. »
 - **Vérifications** : `tsc`/`eslint` propres. Contrôle visuel dans le navigateur intégré (connexion admin réelle) : pop-up affichée correctement, pas de chevauchement malgré la légère différence de hauteur entre les deux colonnes du grid nouveau mot de passe / confirmation.
 - **Non fait** : pas de push à ce stade (commit local prévu juste après).
+
+## J-142 — 2 décembre 2026 — Code national : titre et texte de l'encart, cohérence des textes mot de passe
+
+- **Demande explicite** : sur `/admin/security`, harmoniser le titre de l'encart avec celui de la page (« Code national de sécurité », pas « Code de sécurité national ») ; reformuler le texte explicatif avec virgules et justification ; aligner le texte sous le mot de passe de confirmation avec celui de J-141.
+- **Changements** :
+  - `AdminPage.tsx` (`NationalCodePanel`) : titre de carte « Code de sécurité national » → « Code national de sécurité » (cohérent avec le titre de page, déjà renommé en J-138). Texte de l'encart reformulé : « Accepté, en plus du code personnel de chaque IDE, pour quitter une séance en cours (oubli de code, remplacement, etc.). Tous les administrateurs nationaux peuvent le consulter ; chaque consultation est tracée dans le journal des accès. » (virgules ajoutées, « l'afficher »/« affichage » → « le consulter »/« consultation », renvoi explicite au journal des accès existant). Paragraphe justifié (`text-justify`).
+  - `SecurityCodeForm.tsx` (composant partagé IDE + national) : « Pour confirmer que c'est bien vous. » → « Obligatoire pour changer toute information sur votre compte. », identique au texte de J-141 — s'applique aux deux écrans (code personnel IDE et code national admin) qui partagent ce composant.
+- **Vérifications** : `tsc`/`eslint` propres. Contrôle visuel dans le navigateur intégré (connexion admin réelle) sur `/admin/security` : titres cohérents, texte justifié visible, nouveau texte affiché correctement. Le rendu sur l'écran code personnel IDE n'a pas été revérifié séparément (composant strictement identique, un seul point de texte dans le code).
+- **Non fait** : pas de push à ce stade.
