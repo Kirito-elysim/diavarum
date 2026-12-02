@@ -1065,3 +1065,9 @@ Ajouter les nouvelles entrées à la suite. Utiliser un identifiant stable, une 
 - **Demande explicite** : « Oui, pousser ». `git push origin main` → `f640e0c..256abdc` (J-140 blocage date de naissance + message personnalisé, J-141 textes « Modifier mon compte », J-142 titre/texte code national). Un seul push. Diff `origin/main..main` vérifié avant poussée : uniquement les 6 fichiers attendus, aucun fichier de conception (le retrait définitif de J-139 tient toujours).
 - **Vérifications** : `https://diaverum.elysium-solution.com/api/health` et `/login` répondent 200 juste après.
 - **Suite** : revérifier les écrans retouchés (patient, compte, code national) sur le site public après la fin du build Coolify.
+
+## J-144 — 2 décembre 2026 — Texte du formulaire « Afficher le code » national
+
+- **Demande explicite** : remplacer « Pour confirmer que c'est bien vous. » par « Obligatoire pour changer le code. ». Seule occurrence restante trouvée (les deux autres avaient déjà été remplacées en J-141/J-142) : `AdminPage.tsx`, formulaire déclenché par le bouton **« Afficher le code »** du national (`NationalCodePanel`, champ `nc-password`) — ce formulaire sert à *consulter* le code, pas à le changer (le formulaire de changement, plus bas sur la même page, a déjà le texte « Obligatoire pour changer toute information sur votre compte. » depuis J-142). Appliqué tel quel, sans reformuler.
+- **Vérifications** : `tsc`/`eslint` propres. Contrôle visuel dans le navigateur intégré (connexion admin réelle) : texte affiché correctement sous le mot de passe du formulaire « Afficher le code ».
+- **Non fait** : pas de push à ce stade ; signalé le décalage changer/consulter à l'utilisateur sans le corriger de ma propre initiative.

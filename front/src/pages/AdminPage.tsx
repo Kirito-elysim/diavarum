@@ -975,7 +975,7 @@ function NationalCodePanel() {
               <div className="space-y-1.5">
                 <Label htmlFor="nc-password">Mot de passe du compte</Label>
                 <Input id="nc-password" type="password" autoComplete="current-password" autoFocus value={password} onChange={(e) => setPassword(e.target.value)} required />
-                <p className="text-xs text-gray-400">Pour confirmer que c'est bien vous.</p>
+                <p className="text-xs text-gray-400">Obligatoire pour changer le code.</p>
               </div>
               {error && <p className="text-sm text-red-600">{error}</p>}
               <div className="flex gap-2">
