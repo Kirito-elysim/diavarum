@@ -9,10 +9,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../co
 import { Alert, AlertDescription } from '../components/ui/alert';
 import { Loader2, AlertCircle, Copy, Eye, EyeOff } from 'lucide-react';
 import { ApiError } from '../lib/api';
+import { useQuadClick } from '../lib/useQuadClick';
 
 /**
- * Comptes des données de démonstration (make fixtures, app:demo:load) : affichés en développement,
+ * Comptes des données de démonstration (make fixtures, app:demo:load) : disponibles en développement,
  * et sur une recette en ligne construite avec VITE_DEMO_ACCOUNTS=true (jamais en production réelle).
+ * Dans les deux cas, masqués par défaut : 4 clics sur le logo les affichent ou les masquent.
  */
 const SHOW_DEMO_ACCOUNTS = import.meta.env.DEV || import.meta.env.VITE_DEMO_ACCOUNTS === 'true';
 const DEMO_ACCOUNTS = [
@@ -38,7 +40,8 @@ export default function LoginPage() {
       toast.error('Copie impossible : sélectionnez le mot de passe pour le recopier.');
     }
   };
-  const { login, user, isLoading } = useAuth();
+  const { login, user, isLoading, testAccountsRevealed, setTestAccountsRevealed } = useAuth();
+  const toggleDemoAccounts = useQuadClick(() => setTestAccountsRevealed((prev) => !prev));
   const navigate = useNavigate();
   const location = useLocation();
   const destination = (location.state as { from?: { pathname: string; search?: string; hash?: string } } | null)?.from;
@@ -65,7 +68,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="text-center mb-8">
-          <h1><img src="/brand/diaverum-logo-primary.svg" alt="Diaverum" width="510" height="152" className="mx-auto mb-4 h-auto w-64 max-w-full" /></h1>
+          <h1><img src="/brand/diaverum-logo-primary.svg" alt="Diaverum" width="510" height="152" className="mx-auto mb-4 h-auto w-64 max-w-full" onClick={toggleDemoAccounts} /></h1>
           <p className="text-gray-500 mt-1">Parcours d'entraînement des patients</p>
         </div>
 
@@ -145,7 +148,7 @@ export default function LoginPage() {
               </Button>
             </form>
 
-            {SHOW_DEMO_ACCOUNTS && (
+            {SHOW_DEMO_ACCOUNTS && testAccountsRevealed && (
               <div className="mt-6 pt-6 border-t border-gray-100">
                 <p className="text-xs text-gray-400 text-center">Comptes de démonstration ({import.meta.env.DEV ? 'développement' : 'recette'})</p>
                 <div className="mt-3 space-y-2">

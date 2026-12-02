@@ -18,10 +18,7 @@ export default function AppLayout() {
   const setSecurityCode = useSetSecurityCode();
 
   // Geste caché pour une présentation : 4 clics sur le logo affichent ou masquent les comptes test (@diaverum.test)
-  const toggleTestAccounts = useQuadClick(() => setTestAccountsRevealed((prev) => {
-    toast.success(prev ? 'Comptes test masqués' : 'Comptes test affichés');
-    return !prev;
-  }));
+  const toggleTestAccounts = useQuadClick(() => setTestAccountsRevealed((prev) => !prev));
 
   // Première connexion : l'IDE doit définir son code personnel (demandé pour quitter une séance).
   // Les administrateurs nationaux utilisent le code national.
